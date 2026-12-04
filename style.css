@@ -1,0 +1,67 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background-color: #fff;
+  color: #f0f3f3;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 24px;
+  background-color: #f4f4f4;
+}
+
+.cards {
+  margin: 0;
+}
+
+.card {
+  margin: 0 0 18px;
+  background-color: #28676b;
+}
+
+.card dt {
+  padding: 10px 26px;
+  background-color: #104c50;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.card dd {
+  margin: 0;
+  padding: 12px 26px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.card sup {
+  line-height: 0;
+}
+
+.card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code {
+  font-family: inherit;
+}
+
+.notes {
+  margin: 24px 0 0;
+  padding-left: 22px;
+  color: #222;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.notes li + li {
+  margin-top: 8px;
+}
