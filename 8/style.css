@@ -1,0 +1,246 @@
+:root {
+  --blue: hsl(246, 80%, 60%);
+  --dark: hsl(235, 46%, 20%);
+  --background: hsl(226, 43%, 10%);
+  --text-muted: hsl(235, 45%, 61%);
+  --text-light: hsl(236, 100%, 87%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+  color: white;
+  font-family: "Rubik", sans-serif;
+}
+
+.dashboard {
+  width: min(1110px, calc(100% - 48px));
+  display: grid;
+  grid-template-columns: 255px 1fr;
+  gap: 30px;
+}
+
+.profile-card,
+.activity-card {
+  overflow: hidden;
+  border-radius: 15px;
+  background: var(--dark);
+}
+
+.profile {
+  height: 354px;
+  padding: 37px 32px;
+  border-radius: 15px;
+  background: var(--blue);
+}
+
+.profile img {
+  width: 84px;
+  height: 84px;
+  border: 3px solid white;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-copy {
+  margin-top: 43px;
+}
+
+.profile-copy p {
+  margin: 0 0 2px;
+  color: var(--text-light);
+  font-size: 15px;
+}
+
+.profile-copy h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.18;
+  font-weight: 300;
+}
+
+.timeframes {
+  height: 146px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  padding: 18px 32px;
+}
+
+.timeframes span {
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.timeframes span:hover,
+.timeframes span.active {
+  color: white;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.activity-card {
+  --card-color: var(--text-muted);
+  height: 235px;
+  position: relative;
+  background: var(--card-color);
+}
+
+.work { --card-color: hsl(15, 100%, 70%); }
+.play { --card-color: hsl(195, 74%, 62%); }
+.study { --card-color: hsl(348, 100%, 68%); }
+.exercise { --card-color: hsl(145, 58%, 55%); }
+.social { --card-color: hsl(264, 64%, 52%); }
+.self-care { --card-color: hsl(43, 84%, 65%); }
+
+.card-top {
+  height: 56px;
+  border-radius: 15px 15px 0 0;
+  background: var(--card-color) var(--icon) no-repeat right -10px top -10px / 78px;
+}
+
+.card-content {
+  position: absolute;
+  inset: 55px 0 0;
+  padding: 29px 30px 32px;
+  border-radius: 15px;
+  background: var(--dark);
+  transition: background 0.2s;
+}
+
+.activity-card:hover .card-content {
+  background: hsl(235, 45%, 30%);
+}
+
+.card-content header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-content h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.menu {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--text-light);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.menu:hover {
+  color: white;
+}
+
+.activity-info {
+  margin-top: 24px;
+}
+
+.current {
+  margin: 0;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.previous {
+  margin: 11px 0 0;
+  color: var(--text-light);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.work { --icon: url("images/icon-work.svg"); }
+.play { --icon: url("images/icon-play.svg"); }
+.study { --icon: url("images/icon-study.svg"); }
+.exercise { --icon: url("images/icon-exercise.svg"); }
+.social { --icon: url("images/icon-social.svg"); }
+.self-care { --icon: url("images/icon-self-care.svg"); }
+
+@media (max-width: 900px) {
+  body {
+    display: block;
+  }
+
+  .dashboard {
+    width: min(327px, calc(100% - 48px));
+    margin: 81px auto;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .profile {
+    height: 133px;
+    display: flex;
+    align-items: center;
+    padding: 34px 30px;
+  }
+
+  .profile img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .profile-copy {
+    margin: 0 0 0 20px;
+  }
+
+  .profile-copy h1 {
+    font-size: 24px;
+  }
+
+  .timeframes {
+    height: 70px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .activity-card {
+    height: 160px;
+  }
+
+  .card-top {
+    height: 40px;
+  }
+
+  .card-content {
+    inset: 38px 0 0;
+    padding: 24px;
+  }
+
+  .activity-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+
+  .current {
+    font-size: 32px;
+  }
+}
