@@ -1,0 +1,55 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+}
+
+.animation {
+  display: grid;
+  place-items: center;
+}
+
+.animation__element {
+  width: 100px;
+  height: 100px;
+  background: #e74c3c;
+  animation: complex-animation 6s ease-in-out infinite;
+}
+
+@keyframes complex-animation {
+  0% {
+    transform: translateX(0) rotate(0deg) scale(1);
+    border-radius: 0;
+    filter: hue-rotate(0deg);
+  }
+
+  25% {
+    transform: translateX(150px) rotate(90deg) scale(1.2);
+    border-radius: 25%;
+    filter: hue-rotate(90deg);
+  }
+
+  50% {
+    transform: translateX(150px) rotate(180deg) scale(0.8);
+    border-radius: 50%;
+    filter: hue-rotate(180deg);
+  }
+
+  75% {
+    transform: translateX(0) rotate(270deg) scale(1.2);
+    border-radius: 25%;
+    filter: hue-rotate(270deg);
+  }
+
+  100% {
+    transform: translateX(0) rotate(360deg) scale(1);
+    border-radius: 0;
+    filter: hue-rotate(360deg);
+  }
+}
